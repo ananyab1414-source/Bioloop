@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf8f5">
+    <meta name="google-maps-api-key" content="">
+    <title>Collector — Bio-Loop</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span></button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="collector.html" aria-current="page">Pickup requests</a>
+          <a href="how-it-works.html">How it works</a>
+        </nav>
+      </div>
+    </header>
+    <main class="app-main page-shell" id="main" data-page="collector">
+      <header class="page-heading">
+        <p class="eyebrow">Collector</p>
+        <h1>Pickup requests</h1>
+        <p>Accept a request, mark it picked up, then deliver it to the treatment centre.</p>
+      </header>
+      <details class="tutorial-card panel">
+        <summary>Watch Tutorial: How to Use This Page</summary>
+        <div class="tutorial-content">
+          <div class="video-walkthrough" data-walkthrough="collector" aria-label="Animated Collector tutorial">
+            <div class="walkthrough-screen">
+              <div class="walkthrough-scene" data-walkthrough-scene></div>
+              <span class="walkthrough-cursor" aria-hidden="true">➤</span>
+            </div>
+            <div class="walkthrough-controls">
+              <div class="walkthrough-buttons">
+                <button class="button button-primary" type="button" data-walkthrough-action="play">Play</button>
+                <button class="button button-secondary" type="button" data-walkthrough-action="pause" disabled>Pause</button>
+                <button class="button button-secondary" type="button" data-walkthrough-action="replay">Replay</button>
+              </div>
+              <div class="walkthrough-progress-row">
+                <progress data-walkthrough-progress max="100" value="0" aria-label="Tutorial progress"></progress>
+                <span data-walkthrough-progress-label>0%</span>
+              </div>
+            </div>
+            <p class="walkthrough-caption" data-walkthrough-caption aria-live="polite">Press Play to follow a pickup from acceptance to delivery.</p>
+          </div>
+          <div class="tutorial-checklist">
+            <h2>How to Accept Pickups &amp; Confirm Delivery</h2>
+            <ol>
+              <li>Review the pickup address, waste type, and AM/PM time.</li>
+              <li>Accept the request, then mark it picked up.</li>
+              <li>Confirm delivery when the waste reaches the treatment centre.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+      <p class="page-notice" role="status" aria-live="polite"></p>
+      <section class="panel dashboard-primary-step" aria-labelledby="collector-step-title">
+        <h2 id="collector-step-title">Step 1: Work the pickup queue</h2>
+        <p class="centre-name">Deliver to: Bio-Loop Pilot Centre (proposed), JSPM campus</p>
+        <div class="dashboard-action-block">
+          <h3 id="collector-location-title">Collection / drop-off point</h3>
+          <form id="collector-location-form" class="role-location-form">
+            <div class="field location-field" data-location-picker="collector">
+              <label for="collector-address">Address / Pickup Location (Collection Point)</label>
+              <div class="location-search-row">
+                <input id="collector-address" data-location-input type="search" maxlength="180" autocomplete="off" placeholder="Search collection point or treatment centre" aria-describedby="collector-location-help" required>
+                <button class="small-button location-gps" id="collector-use-location" data-location-gps type="button"><span aria-hidden="true">⌖</span> <span class="gps-label">Use Current Location</span></button>
+              </div>
+              <div class="location-suggestions" id="collector-location-suggestions" data-location-suggestions role="listbox" aria-label="Address suggestions" hidden></div>
+              <div class="location-map" id="collector-map" data-location-map role="application" aria-label="Collection point map"></div>
+              <input id="collector-latitude" data-location-lat name="collectorLatitude" type="hidden">
+              <input id="collector-longitude" data-location-lng name="collectorLongitude" type="hidden">
+              <div class="location-picker-footer">
+                <span class="field-hint" id="collector-location-help">Search a place, use GPS, or click/drag the pin to set your collection or drop-off point.</span>
+                <span class="location-coordinates" id="collector-location-status" data-location-status role="status" aria-live="polite">Map location not selected</span>
+              </div>
+              <p class="map-attribution" data-location-attribution>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+            </div>
+            <button class="button button-secondary" type="submit">Save collection point</button>
+          </form>
+        </div>
+        <div class="dashboard-action-block">
+          <h3 id="collector-queue-title">Pickup queue</h3>
+          <div id="collector-list" class="request-list collector-list" aria-label="Waste pickup requests"></div>
+        </div>
+      </section>
+      <section class="panel dashboard-secondary-step" aria-labelledby="collector-recent-title">
+        <h2 id="collector-recent-title">Step 2: Recent pickup activity</h2>
+        <div id="collector-recent-list" class="activity-list"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <p>Student prototype, sample data</p>
+      </div>
+    </footer>
+  </body>
+</html>

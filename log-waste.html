@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf8f5">
+    <meta name="google-maps-api-key" content="">
+    <title>Add Waste — Bio-Loop</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span></button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="log-waste.html" aria-current="page">Request pickup</a>
+          <a href="wallet.html">My Earnings</a>
+          <a href="how-it-works.html">How it works</a>
+        </nav>
+      </div>
+    </header>
+    <main class="app-main page-shell waste-main" id="main" data-page="log-waste">
+      <header class="page-heading">
+        <p class="eyebrow">Mess worker</p>
+        <h1 id="waste-page-title">Request a waste pickup</h1>
+        <p>Date is automatic. Your mess name and pickup details are remembered on this device.</p>
+      </header>
+      <details class="tutorial-card panel">
+        <summary>Watch Tutorial: How to Use This Page</summary>
+        <div class="tutorial-content">
+          <div class="video-walkthrough" data-walkthrough="mess" aria-label="Animated Mess Worker tutorial">
+            <div class="walkthrough-screen">
+              <div class="walkthrough-scene" data-walkthrough-scene></div>
+              <span class="walkthrough-cursor" aria-hidden="true">➤</span>
+            </div>
+            <div class="walkthrough-controls">
+              <div class="walkthrough-buttons">
+                <button class="button button-primary" type="button" data-walkthrough-action="play">Play</button>
+                <button class="button button-secondary" type="button" data-walkthrough-action="pause" disabled>Pause</button>
+                <button class="button button-secondary" type="button" data-walkthrough-action="replay">Replay</button>
+              </div>
+              <div class="walkthrough-progress-row">
+                <progress data-walkthrough-progress max="100" value="0" aria-label="Tutorial progress"></progress>
+                <span data-walkthrough-progress-label>0%</span>
+              </div>
+            </div>
+            <p class="walkthrough-caption" data-walkthrough-caption aria-live="polite">Press Play to watch the waste pickup steps.</p>
+          </div>
+          <div class="tutorial-checklist">
+            <h2>How to Log Daily Food Waste &amp; Request a Pickup</h2>
+            <ol>
+              <li>Enter the mess and pickup details.</li>
+              <li>Choose the waste type, weight, and separation status.</li>
+              <li>Set a pickup time in AM/PM format and submit your request.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+      <p class="page-notice" role="status" aria-live="polite"></p>
+      <section class="panel waste-panel dashboard-primary-step" aria-labelledby="waste-step-title">
+        <h2 id="waste-step-title">Step 1: Request a pickup</h2>
+        <form id="waste-form" class="waste-form">
+          <input type="hidden" id="entry-id">
+          <input type="hidden" id="waste-date">
+          <div class="field waste-mess-field"><label for="mess-name">Mess name</label><input id="mess-name" type="text" maxlength="80" autocomplete="organization" required></div>
+          <div class="field location-field" data-location-picker="mess">
+            <label for="pickup-address">Address / Pickup Location</label>
+            <div class="location-search-row">
+              <input id="pickup-address" data-location-input type="search" maxlength="180" autocomplete="off" placeholder="Search an address or place" aria-describedby="pickup-location-help" required>
+              <button class="small-button location-gps" id="pickup-use-location" data-location-gps type="button"><span aria-hidden="true">⌖</span> <span class="gps-label">Use Current Location</span></button>
+            </div>
+            <div class="location-suggestions" id="pickup-location-suggestions" data-location-suggestions role="listbox" aria-label="Address suggestions" hidden></div>
+            <div class="location-map" id="pickup-map" data-location-map role="application" aria-label="Pickup location map"></div>
+            <input id="pickup-latitude" data-location-lat name="pickupLatitude" type="hidden">
+            <input id="pickup-longitude" data-location-lng name="pickupLongitude" type="hidden">
+            <div class="location-picker-footer">
+              <span class="field-hint" id="pickup-location-help">Search a place, use GPS, or click/drag the pin on the map.</span>
+              <span class="location-coordinates" id="pickup-location-status" data-location-status role="status" aria-live="polite">Map location not selected</span>
+            </div>
+            <p class="map-attribution" data-location-attribution>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+          </div>
+          <div class="field time-field">
+            <label for="pickup-time">Pickup time</label>
+            <div class="time-display-row">
+              <input id="pickup-time" type="text" autocomplete="off" placeholder="Select a time" aria-describedby="pickup-time-help" readonly required>
+              <button class="small-button time-picker-open" id="pickup-time-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pickup-time-picker"><span aria-hidden="true">◷</span> Choose time</button>
+            </div>
+            <span id="pickup-time-help" class="field-hint">Choose an hour and minute, then select AM or PM.</span>
+            <section class="time-picker" id="pickup-time-picker" role="dialog" aria-label="Choose pickup time" hidden>
+              <div class="time-picker-top">
+                <div class="time-digital" aria-live="polite"><button type="button" data-time-part="hour" aria-label="Select hour">--</button><span>:</span><button type="button" data-time-part="minute" aria-label="Select minute">--</button><strong data-time-period>AM</strong></div>
+                <div class="time-period-toggle" role="group" aria-label="AM or PM">
+                  <button type="button" data-period="AM" aria-pressed="true">AM</button>
+                  <button type="button" data-period="PM" aria-pressed="false">PM</button>
+                </div>
+              </div>
+              <div class="time-dial-wrap">
+                <div class="time-dial-face" id="pickup-time-dial" role="group" aria-label="Choose hour"></div>
+              </div>
+              <div class="time-picker-actions">
+                <button class="small-button" type="button" data-time-now>Now</button>
+                <button class="button button-primary" type="button" data-time-done>Done</button>
+              </div>
+            </section>
+          </div>
+          <fieldset class="choice-group">
+            <legend>What kind of waste?</legend>
+            <div class="waste-type-options">
+              <label class="waste-type-option"><input type="radio" name="waste-type" value="rice-roti" required><span aria-hidden="true">🍚</span><strong>Rice / roti</strong></label>
+              <label class="waste-type-option"><input type="radio" name="waste-type" value="dal-curry"><span aria-hidden="true">🥣</span><strong>Dal / curry</strong></label>
+              <label class="waste-type-option"><input type="radio" name="waste-type" value="vegetable-peels"><span aria-hidden="true">🥕</span><strong>Peels</strong></label>
+              <label class="waste-type-option"><input type="radio" name="waste-type" value="mixed"><span aria-hidden="true">🍲</span><strong>Mixed</strong></label>
+            </div>
+          </fieldset>
+          <div class="field weight-field">
+            <label for="waste-kg">Weight in kg</label>
+            <input id="waste-kg" type="number" min="0.1" step="0.1" inputmode="decimal" value="1" required>
+            <div class="weight-shortcuts" aria-label="Add weight">
+              <button class="small-button" type="button" data-weight-add="1">+1 kg</button>
+              <button class="small-button" type="button" data-weight-add="5">+5 kg</button>
+            </div>
+          </div>
+          <fieldset class="choice-group">
+            <legend>Was it kept separate?</legend>
+            <div class="yes-no-options">
+              <label class="yes-no-option"><input type="radio" name="segregated" value="yes" required><span>Yes</span></label>
+              <label class="yes-no-option"><input type="radio" name="segregated" value="no"><span>No</span></label>
+            </div>
+            <p class="muted-copy">Earnings are counted after a sale is accepted.</p>
+          </fieldset>
+          <button class="button button-primary save-waste-button" type="submit" id="waste-submit">Request pickup</button>
+        </form>
+      </section>
+      <section id="save-success" class="save-success panel" aria-live="polite" hidden>
+        <p class="eyebrow">Pickup status</p>
+        <h2 id="save-success-message">Waste saved.</h2>
+        <div class="success-actions">
+          <button class="button button-secondary" id="add-more" type="button">Add more</button>
+          <a class="button button-primary" href="wallet.html">See my earnings</a>
+        </div>
+      </section>
+      <section class="panel worker-requests-panel dashboard-secondary-step" aria-labelledby="worker-requests-title">
+        <h2 id="worker-requests-title">Step 2: Recent waste and pickup activity</h2>
+        <div id="worker-entry-list" class="earning-list"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <p>Student prototype, sample data</p>
+      </div>
+    </footer>
+  </body>
+</html>

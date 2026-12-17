@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf8f5">
+    <title>Impact — Bio-Loop</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span></button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="impact.html" aria-current="page">Impact</a>
+          <a href="how-it-works.html">How it works</a>
+        </nav>
+      </div>
+    </header>
+    <main class="app-main page-shell" id="main" data-page="impact">
+      <header class="page-heading">
+        <p class="eyebrow">Your saved records only</p>
+        <h1>Impact</h1>
+        <p>A simple view of the waste and harvest records saved in this browser.</p>
+      </header>
+      <p class="page-notice" role="status" aria-live="polite"></p>
+      <section class="impact-summary" aria-label="Saved totals">
+        <article class="metric-card"><p>Total waste logged</p><strong id="impact-logged">0 kg</strong></article>
+        <article class="metric-card"><p>Waste in harvested batches</p><strong id="impact-harvested">0 kg</strong></article>
+        <article class="metric-card"><p>Larvae meal harvested</p><strong id="impact-meal">0 kg</strong></article>
+        <article class="metric-card"><p>Frass harvested</p><strong id="impact-frass">0 kg</strong></article>
+        <article class="metric-card"><p>Smell reports</p><strong id="impact-smells">0</strong></article>
+      </section>
+      <section class="panel" aria-labelledby="waste-chart-title">
+        <p class="eyebrow">From your log</p><h2 id="waste-chart-title">Waste by type</h2>
+        <div id="waste-chart" class="waste-chart"></div>
+      </section>
+      <section class="panel" aria-labelledby="smell-reports-title">
+        <h2 id="smell-reports-title">Smell reports</h2>
+        <div id="impact-smell-list"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <p>Student prototype, sample data</p>
+      </div>
+    </footer>
+  </body>
+</html>

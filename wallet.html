@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf8f5">
+    <title>My Earnings — Bio-Loop</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span></button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="log-waste.html">Request pickup</a>
+          <a href="wallet.html" aria-current="page">My Earnings</a>
+          <a href="how-it-works.html">How it works</a>
+        </nav>
+      </div>
+    </header>
+    <main class="app-main page-shell" id="main" data-page="wallet">
+      <header class="page-heading">
+        <p class="eyebrow">Mess worker</p>
+        <h1>My Earnings</h1>
+        <p>Your waste, its batch stage, and money from accepted sales.</p>
+      </header>
+      <p class="page-notice" role="status" aria-live="polite"></p>
+      <section class="earnings-total panel" aria-labelledby="wallet-title">
+        <p class="eyebrow">Step 1: Mess earnings (₹, sample estimate)</p>
+        <h2 id="wallet-title"><span id="earnings-total">Earnings pending</span></h2>
+        <p>Accepted sales only</p>
+      </section>
+      <section class="panel earnings-panel dashboard-secondary-step" aria-labelledby="earnings-entries-title">
+        <h2 id="earnings-entries-title">Step 2: Recent waste and earnings activity</h2>
+        <p class="muted-copy">No sale accepted yet? Your earnings are pending, not ₹0.</p>
+        <div id="earnings-entries" class="earning-list"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <p>Student prototype, sample data</p>
+      </div>
+    </footer>
+  </body>
+</html>

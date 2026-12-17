@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#faf8f5">
+    <meta name="google-maps-api-key" content="">
+    <title>Larvae Batches — Bio-Loop</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-label">Menu</span><span class="menu-icon" aria-hidden="true"><span></span><span></span></span></button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="bin-status.html" aria-current="page">Larvae Batches</a>
+          <a href="how-it-works.html">How it works</a>
+        </nav>
+      </div>
+    </header>
+    <main class="app-main page-shell" id="main" data-page="bin-status">
+      <header class="page-heading">
+        <p class="eyebrow">Treatment centre</p>
+        <h1>Larvae Batches</h1>
+        <p>Receive waste, add it to a batch, record daily checks, and record harvest.</p>
+      </header>
+      <details class="tutorial-card panel">
+        <summary>Watch Tutorial: How to Use This Page</summary>
+        <div class="tutorial-content">
+          <div class="video-walkthrough" data-walkthrough="treatment" aria-label="Animated Treatment Plant Worker tutorial">
+            <div class="walkthrough-screen">
+              <div class="walkthrough-scene" data-walkthrough-scene></div>
+              <span class="walkthrough-cursor" aria-hidden="true">➤</span>
+            </div>
+            <div class="walkthrough-controls">
+              <div class="walkthrough-buttons">
+                <button class="button button-primary" type="button" data-walkthrough-action="play">Play</button>
+                <button class="button button-secondary" type="button" data-walkthrough-action="pause" disabled>Pause</button>
+                <button class="button button-secondary" type="button" data-walkthrough-action="replay">Replay</button>
+              </div>
+              <div class="walkthrough-progress-row">
+                <progress data-walkthrough-progress max="100" value="0" aria-label="Tutorial progress"></progress>
+                <span data-walkthrough-progress-label>0%</span>
+              </div>
+            </div>
+            <p class="walkthrough-caption" data-walkthrough-caption aria-live="polite">Press Play to receive waste and prepare a batch.</p>
+          </div>
+          <div class="tutorial-checklist">
+            <h2>How to Receive Waste &amp; Manage Larvae Batches</h2>
+            <ol>
+              <li>Start a batch and confirm delivered waste and received weight.</li>
+              <li>Record daily checks and move the batch through its stages.</li>
+              <li>Record harvest, set prices, and respond to buyer requests.</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+      <p class="page-notice" role="status" aria-live="polite"></p>
+      <section class="panel dashboard-primary-step" aria-labelledby="treatment-step-title">
+        <h2 id="treatment-step-title">Step 1: Receive waste and start a batch</h2>
+        <p class="muted-copy">Start a batch before confirming deliveries. Then record the received weight against an active batch.</p>
+        <div class="dashboard-action-block">
+          <h3 id="bin-create-title">Start a batch</h3>
+          <form id="bin-form" class="batch-create-form">
+            <div class="field"><label for="bin-name">Batch name</label><input id="bin-name" type="text" maxlength="60" required></div>
+            <div class="field"><label for="batch-start-date">Start date</label><input id="batch-start-date" type="date" required></div>
+            <fieldset class="choice-group">
+              <legend>Was this batch treated?</legend>
+              <div class="yes-no-options">
+                <label class="yes-no-option"><input type="radio" name="treated" value="yes" required><span>Treated</span></label>
+                <label class="yes-no-option"><input type="radio" name="treated" value="no"><span>Untreated</span></label>
+              </div>
+            </fieldset>
+            <div class="field location-field" data-location-picker="treatment">
+              <label for="treatment-address">Address / Pickup Location (Treatment Facility)</label>
+              <div class="location-search-row">
+                <input id="treatment-address" data-location-input type="search" maxlength="180" autocomplete="off" placeholder="Search treatment facility or campus address" aria-describedby="treatment-location-help" required>
+                <button class="small-button location-gps" id="treatment-use-location" data-location-gps type="button"><span aria-hidden="true">⌖</span> <span class="gps-label">Use Current Location</span></button>
+              </div>
+              <div class="location-suggestions" id="treatment-location-suggestions" data-location-suggestions role="listbox" aria-label="Address suggestions" hidden></div>
+              <div class="location-map" id="treatment-map" data-location-map role="application" aria-label="Treatment facility map"></div>
+              <input id="treatment-latitude" data-location-lat name="treatmentLatitude" type="hidden">
+              <input id="treatment-longitude" data-location-lng name="treatmentLongitude" type="hidden">
+              <div class="location-picker-footer">
+                <span class="field-hint" id="treatment-location-help">Pin the treatment facility so Buyers and team logs show the exact batch location.</span>
+                <span class="location-coordinates" id="treatment-location-status" data-location-status role="status" aria-live="polite">Map location not selected</span>
+              </div>
+              <p class="map-attribution" data-location-attribution>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+            </div>
+            <button class="button button-primary" type="submit">Start batch</button>
+          </form>
+        </div>
+        <div class="dashboard-action-block">
+          <h3 id="centre-intake-title">Confirm delivered waste</h3>
+          <div id="centre-intake-list" class="request-list"></div>
+        </div>
+      </section>
+      <section class="dashboard-secondary-step" aria-labelledby="treatment-records-title">
+        <h2 id="treatment-records-title" class="dashboard-step-heading">Step 2: Manage batches and recent activity</h2>
+        <section class="panel bin-list-section" aria-labelledby="bins-title">
+          <h2 id="bins-title">Your batches</h2>
+          <div id="bin-list" class="bin-list"></div>
+        </section>
+        <section class="panel batch-comparison-panel" aria-labelledby="batch-comparison-title">
+          <h2 id="batch-comparison-title">Treated vs untreated</h2>
+          <p class="muted-copy">Average results from harvested batches with recorded data.</p>
+          <div id="batch-comparison"></div>
+        </section>
+        <section class="panel" aria-labelledby="sale-settings-title">
+          <h2 id="sale-settings-title">Sale price and mess share</h2>
+          <p class="muted-copy">Leave unknown values blank. Accepted sales save the price and share used at acceptance.</p>
+          <form id="sales-settings-form" class="sales-settings-form">
+            <div class="field"><label for="larvae-price">Larvae meal price (₹ per kg)</label><input id="larvae-price" name="larvaeMeal" type="number" min="0" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="frass-price">Frass price (₹ per kg)</label><input id="frass-price" name="frass" type="number" min="0" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="mess-share">Mess share (%)</label><input id="mess-share" name="messShare" type="number" min="0" max="100" step="any" inputmode="decimal"></div>
+            <button class="button button-primary" type="submit">Save prices</button>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="centre-requests-title">
+          <h2 id="centre-requests-title">Buyer requests</h2>
+          <div id="centre-sale-request-list" class="request-list"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="index.html" aria-label="Bio-Loop home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" focusable="false"><path d="M20 5.5c-7.9 0-13.8 5-13.8 12.2 0 3.2 1.2 5.8 3.4 7.7" /><path d="m6 12 1.2 5.9 5.8-1.6M20 34.5c7.9 0 13.8-5 13.8-12.2 0-3.2-1.2-5.8-3.4-7.7" /><path d="m34 28-1.2-5.9-5.8 1.6M20 13c-3.2 4.1-4.8 6.2-4.8 8.5a4.8 4.8 0 0 0 9.6 0c0-2.3-1.6-4.4-4.8-8.5Z" /></svg></span>
+          <span class="brand-name">bio<span>-</span>loop</span>
+        </a>
+        <p>Student prototype, sample data</p>
+      </div>
+    </footer>
+  </body>
+</html>
